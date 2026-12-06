@@ -1,4 +1,4 @@
-# Annotate Protein Coding and Long non-Coding Genes using with EviAnn
+# Annotate Coding and Long non-Coding Genes using with EviAnn
 
 EviAnn uses RNA alignments and protein homology to build gene models, it won't predict loci, meaning that signal (genes and isoforms) not present in the RNA-seq data or in protein homology will not be annotated.
 
