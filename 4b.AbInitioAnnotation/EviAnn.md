@@ -60,7 +60,13 @@ awk -F '\t' '$3 == "gene" { n++ } END { print n+0, "gene features" }' "$EVIANNGF
 From the EviAnn run directory, use the workshop BUSCO and Mikado tools to evaluate the predictions. `$ANNREF` points to the chromosome reference annotation. Use the same odb12 lineage release for the EviAnn proteins and the reference proteins. A chromosome 1 annotation is expected to contain only a subset of the lineage markers.
 
 ```bash
-Compleasm
+compleasm protein -p genome.fasta.proteins.fasta \
+  -l "$BUSCODB" --odb odb12 -L "$DATADIR/mb_downloads" \
+  -t "$THREADS" -o "run_eviann.aa.$BUSCODB"
+cat "run_eviann.aa.$BUSCODB/summary.txt"
+```
+
+```bash
 mikado compare -r "$ANNREF" -p "$EVIANNGFF" -o EviAnnVsRef
 ```
 
